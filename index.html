@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>La Moda — Loja de Roupas</title>
+  <meta name="description" content="Loja de roupas responsiva — HTML, CSS e JavaScript (único arquivo).">
+  <style>
+    :root{
+      --accent:#ff6b6b;
+      --dark:#0f1724;
+      --muted:#68707a;
+      --card:#ffffff;
+      --bg:#f6f7fb;
+      --glass: rgba(255,255,255,0.6);
+      --radius:14px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,#f3f5fb 0%, #ffffff 100%);
+      color:var(--dark);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    header{
+      position:sticky;top:0;z-index:30;background:rgba(255,255,255,0.8);backdrop-filter:blur(6px);border-bottom:1px solid #e9eef6;
+    }
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    .nav{
+      display:flex;align-items:center;gap:16px;justify-content:space-between
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#ffb86b);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    nav a{color:var(--muted);text-decoration:none;margin-right:12px}
+    .actions{display:flex;gap:10px;align-items:center}
+    .search{display:flex;align-items:center;background:#fff;padding:8px;border-radius:10px;border:1px solid #e6eef7}
+    .search input{border:0;outline:0;background:transparent;width:180px}
+    .btn{background:var(--accent);color:white;padding:8px 12px;border-radius:10px;border:0;cursor:pointer}
+
+    /* Hero */
+    .hero{padding:48px 0;display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.65));padding:28px;border-radius:18px;box-shadow:0 10px 30px rgba(15,23,36,0.06)}
+    h1{font-size:32px;margin:0 0 8px}
+    p.lead{color:var(--muted);margin:0 0 18px}
+    .cta-row{display:flex;gap:12px}
+
+    /* Product grid */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);border-radius:14px;padding:12px;border:1px solid #eef4fb;display:flex;flex-direction:column;gap:10px}
+    .thumb{height:210px;border-radius:10px;background:linear-gradient(180deg,#f7f8fb,#eef3ff);display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--muted);overflow:hidden}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .meta{display:flex;justify-content:space-between;align-items:center}
+    .price{font-weight:700}
+    .tag{background:#f1f7ff;padding:6px 8px;border-radius:8px;font-size:12px;color:#0b5394}
+
+    /* Footer */
+    footer{margin-top:36px;padding:28px 0;color:var(--muted);font-size:14px}
+
+    /* Cart modal */
+    .cart-modal{position:fixed;right:20px;bottom:20px;background:linear-gradient(180deg,#fff,#fff);width:360px;max-height:70vh;border-radius:12px;padding:12px;box-shadow:0 20px 60px rgba(2,6,23,0.18);overflow:auto;border:1px solid #e6eef7}
+    .cart-header{display:flex;justify-content:space-between;align-items:center}
+    .cart-list{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+    .cart-item{display:flex;gap:10px;align-items:center}
+    .cart-item img{width:56px;height:56px;border-radius:8px;object-fit:cover}
+
+    /* Responsive */
+    @media(max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:620px){
+      .grid{grid-template-columns:1fr}
+      .search input{width:100px}
+      .container{padding:16px}
+      .logo{width:40px;height:40px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">LM</div>
+        <div>
+          <div style="font-weight:700">La Moda</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">Roupas modernas e sustentáveis</div>
+        </div>
+      </div>
+      <div style="flex:1;margin-left:24px">
+        <div style="display:flex;align-items:center;gap:12px">
+          <nav style="flex:1">
+            <a href="#colecao">Coleção</a>
+            <a href="#masculino">Masculino</a>
+            <a href="#feminino">Feminino</a>
+            <a href="#contato">Contato</a>
+          </nav>
+          <div class="search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 21l-4.35-4.35" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16z" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <input id="search" placeholder="Procurar produtos..." />
+          </div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="view-cart">Carrinho (<span id="count">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <h1>Nova coleção — confortável, consciente.</h1>
+        <p class="lead">Peças versáteis para usar no dia a dia. Tecidos sustentáveis, produção responsável e design atemporal.</p>
+        <div class="cta-row">
+          <button class="btn" onclick="scrollToSection('colecao')">Ver coleção</button>
+          <button style="padding:8px 12px;border-radius:10px;border:1px solid #e6eef7;background:white;cursor:pointer" onclick="filterBy('promo')">Ofertas</button>
+        </div>
+        <div style="margin-top:18px;color:var(--muted);font-size:14px">Frete grátis acima de R$ 199 • Troca grátis em 30 dias</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="background:linear-gradient(180deg,#fff,#f9fafb);padding:14px;border-radius:14px;border:1px solid #eef4fb;display:flex;gap:12px;align-items:center">
+          <img src="https://images.unsplash.com/photo-1520975918319-65fcd681fd1f?auto=format&fit=crop&w=800&q=80" alt="Destaque da semana" style="width:120px;height:80px;object-fit:cover;border-radius:8px"/>
+          <div>
+            <div style="font-weight:700">Destaque da semana</div>
+            <div style="margin-top:10px">Camiseta Essentials — tecido orgânico, caimento relax.</div>
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <div class="tag">50% OFF</div>
+              <div style="color:var(--muted);font-size:13px">estoque limitado</div>
+            </div>
+          </div>
+        </div>
+        <div style="padding:14px;border-radius:14px;border:1px solid #eef4fb;background:white">
+          <div style="font-weight:700">Assine a newsletter</div>
+          <div style="margin-top:8px;color:var(--muted);font-size:13px">Receba 10% na primeira compra</div>
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <input id="email" placeholder="seu@email.com" style="flex:1;padding:8px;border-radius:8px;border:1px solid #eef4fb" />
+            <button class="btn" onclick="subscribe()">Assinar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="colecao">
+      <h2 style="margin:18px 0">Coleção</h2>
+      <div style="display:flex;gap:10px;margin-bottom:12px">
+        <button onclick="filterBy('all')">Todos</button>
+        <button onclick="filterBy('masc')">Masculino</button>
+        <button onclick="filterBy('fem')">Feminino</button>
+        <button onclick="filterBy('promo')">Promoções</button>
+      </div>
+
+      <div class="grid" id="products"></div>
+    </section>
+
+    <footer id="contato">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+        <div>
+          <strong>La Moda</strong>
+          <div style="color:var(--muted);margin-top:6px">Rua Exemplo, 123 — Cidade • (00) 0 0000-0000</div>
+        </div>
+        <div style="color:var(--muted);font-size:13px;margin-top:6px">© <span id="year"></span> La Moda. Todos os direitos reservados.</div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Cart (hidden by default) -->
+  <div id="cart" class="cart-modal" style="display:none">
+    <div class="cart-header">
+      <div style="font-weight:700">Seu carrinho</div>
+      <div><button onclick="toggleCart()" style="background:transparent;border:0;cursor:pointer;color:var(--muted)">Fechar</button></div>
+    </div>
+    <div class="cart-list" id="cart-list"></div>
+    <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+      <div style="font-weight:700">Total: R$ <span id="total">0.00</span></div>
+      <div style="display:flex;gap:8px">
+        <button onclick="checkout()" class="btn">Finalizar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Dados de exemplo (pode ser substituído por API)
+    const productsData = [
+      {id:1,title:'Camiseta Essentials',price:79.90,cat:'masc',tag:'novo', image:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80'},
+      {id:2,title:'Vestido Floral',price:149.90,cat:'fem',tag:'novo', image:'https://images.unsplash.com/photo-1520962918287-7448c2878f65?auto=format&fit=crop&w=800&q=80'},
+      {id:3,title:'Jaqueta Denim',price:249.90,cat:'masc',tag:'promo', image:'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80'},
+      {id:4,title:'Calça Cargo',price:199.90,cat:'masc',tag:'', image:'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80'},
+      {id:5,title:'Blusa Tricot',price:129.90,cat:'fem',tag:'promo', image:'f7cbc42c-e3d2-4bbe-bbc9-c14d10f32863.png'},
+      {id:6,title:'Shorts Linho',price:89.90,cat:'fem',tag:'', image:'06235f91-8ecd-4466-b38a-719c0068fe53.png'}
+    ];
+
+    const productsEl = document.getElementById('products');
+    const countEl = document.getElementById('count');
+    const cartEl = document.getElementById('cart');
+    const cartListEl = document.getElementById('cart-list');
+    const totalEl = document.getElementById('total');
+
+    let cart = JSON.parse(localStorage.getItem('lm_cart') || '[]');
+
+    function formatBRL(v){
+      return v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+    }
+
+    function renderProducts(filter='all',query=''){
+      productsEl.innerHTML='';
+      const list = productsData.filter(p=>{
+        if(filter==='promo' && p.tag!=='promo') return false;
+        if(filter==='masc' && p.cat!=='masc') return false;
+        if(filter==='fem' && p.cat!=='fem') return false;
+        if(query && !p.title.toLowerCase().includes(query.toLowerCase())) return false;
+        return true;
+      });
+      list.forEach(p=>{
+        const card = document.createElement('div');card.className='card';
+        card.innerHTML = `
+          <div class="thumb"><img src="${p.image}" alt="${p.title}"/></div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+            <div style="font-weight:700">${p.title}</div>
+            <div style="color:var(--muted);font-size:13px">Categoria: ${p.cat === 'masc' ? 'Masculino' : 'Feminino'}</div>
+          </div>
+          <div class="meta">
+            <div>
+              <div class="price">R$ ${formatBRL(p.price)}</div>
+              ${p.tag?`<div style="margin-top:6px"><span class="tag">${p.tag.toUpperCase()}</span></div>`:''}
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <button onclick="addToCart(${p.id})" style="padding:8px 10px;border-radius:10px;border:1px solid #e6eef7;background:#fff;cursor:pointer">Adicionar</button>
+            </div>
+          </div>`;
+        productsEl.appendChild(card);
+      });
+    }
+
+    function addToCart(id){
+      const p = productsData.find(x=>x.id===id);
+      const found = cart.find(i=>i.id===id);
+      if(found){found.qty += 1;} else {cart.push({id:p.id,title:p.title,price:p.price,qty:1,image:p.image})}
+      saveCart();
+      toast('Adicionado ao carrinho');
+      updateCount();
+    }
+
+    function saveCart(){localStorage.setItem('lm_cart',JSON.stringify(cart));}
+    function updateCount(){const n = cart.reduce((s,i)=>s+i.qty,0);countEl.textContent=n}
+
+    function toggleCart(){cartEl.style.display = cartEl.style.display === 'none' ? 'block' : 'none'; renderCart();}
+
+    function renderCart(){cartListEl.innerHTML='';
+      if(cart.length===0){cartListEl.innerHTML='<div style="color:var(--muted)">Carrinho vazio</div>'; totalEl.textContent='0.00'; return}
+      cart.forEach(item=>{
+        const div = document.createElement('div');div.className='cart-item';
+        div.innerHTML = `
+          <img src="${item.image}" alt="${item.title}" />`;
+        div.innerHTML += `<div style="flex:1"><div style="font-weight:700">${item.title}</div><div style="color:var(--muted);font-size:13px">R$ ${formatBRL(item.price)}</div></div>`;
+        const ctrl = document.createElement('div');ctrl.style.display='flex';ctrl.style.gap='8px';
+        const less = document.createElement('button');less.textContent='-';less.style.padding='6px';less.onclick=()=>{changeQty(item.id,-1)};
+        const more = document.createElement('button');more.textContent='+';more.style.padding='6px';more.onclick=()=>{changeQty(item.id,1)};
+        const qty = document.createElement('div');qty.textContent=item.qty;qty.style.padding='6px';
+        ctrl.appendChild(less);ctrl.appendChild(qty);ctrl.appendChild(more);
+        div.appendChild(ctrl);
+        cartListEl.appendChild(div);
+      });
+      const tot = cart.reduce((s,i)=>s + i.price*i.qty,0);
+      totalEl.textContent = formatBRL(tot);
+    }
+
+    function changeQty(id,delta){
+      const item = cart.find(i=>i.id===id); if(!item) return;
+      item.qty += delta; if(item.qty <= 0){cart = cart.filter(i=>i.id!==id)}
+      saveCart(); renderCart(); updateCount();
+    }
+
+    function checkout(){
+      if(cart.length===0){toast('Seu carrinho está vazio');return}
+      // Simulação de checkout
+      localStorage.removeItem('lm_cart'); cart = []; saveCart(); renderCart(); updateCount(); toggleCart();
+      toast('Obrigado pela compra! (simulação)')
+    }
+
+    function toast(msg){
+      const t = document.createElement('div');
+      t.textContent = msg; t.style.position='fixed';t.style.left='50%';t.style.transform='translateX(-50%)';t.style.bottom='30px';t.style.background='var(--dark)';t.style.color='white';t.style.padding='10px 14px';t.style.borderRadius='10px';t.style.boxShadow='0 10px 30px rgba(2,6,23,0.2)';t.style.zIndex=9999;document.body.appendChild(t);
+      setTimeout(()=>t.style.opacity='0',2200);setTimeout(()=>t.remove(),2500);
+    }
+
+    // Interações
+    document.getElementById('view-cart').addEventListener('click',toggleCart);
+    document.getElementById('search').addEventListener('input', (e)=>{renderProducts(currentFilter,e.target.value)});
+    function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+    function subscribe(){const email=document.getElementById('email').value; if(!email) {toast('Digite um e-mail');return} toast('Assinado — você recebeu 10% de desconto (simulação)')}
+
+    // Filtros
+    let currentFilter='all';
+    function filterBy(f){currentFilter=f; renderProducts(f,document.getElementById('search').value)}
+
+    // Inicialização
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderProducts(); updateCount();
+
+  </script>
+</body>
+</html>
